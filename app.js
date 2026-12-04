@@ -25,12 +25,13 @@ function renderBill(d){
   const rows=assignments.map(a=>`<tr class="${(a===typeMeta[d.billType].assignment||(a==='Setting of Question paper'&&d.includeSetting))?'active-row':''}">${billRowCells(a,d).map(x=>`<td class="${x==='NA'?'na':''}">${esc(x)}</td>`).join('')}</tr>`).join('');
   const gridRows=[...assignments.map(a=>billRowCells(a,d).slice(1)),['NA','NA','NA','NA','NA','NA',String(Math.round(c.grand))],['NA','NA','NA','NA','NA','NA',String(c.twf)],['NA','NA','NA','NA','NA','NA',String(c.tds)],['NA','NA','NA','NA','NA','NA',String(Math.round(c.net))]];
   const gridHtml=gridRows.flat().map(x=>`<span>${esc(x)}</span>`).join('');
-  preview.innerHTML=`<div class="bill-toolbar no-print"><button class="ghost" id="editAgain">Edit bill</button><button class="primary" id="printNow">Preview / Download PDF</button></div><div class="bill-sheet exact-sheet">
+  preview.innerHTML=`<div class="bill-toolbar no-print"><button class="ghost" id="editAgain">Edit bill</button><button class="primary" id="printNow">Preview / Download PDF</button></div><div class="bill-canvas"><div class="bill-sheet exact-sheet">
     <img class="official-template-image" src="assets/official-template.png" alt="DAVV official remuneration bill format">
     <div class="ov name">${esc(d.name)}</div><div class="ov address">${esc(d.address)}</div><div class="ov mobile">${esc(d.mobile)}</div><div class="ov pin">${esc(d.pin)}</div><div class="ov bank">${esc(d.bank)}</div><div class="ov account">${esc(d.account)}</div><div class="ov ifsc">${esc(d.ifsc)}</div><div class="ov pan">${esc(d.pan)}</div><div class="ov aadhaar">${esc(d.aadhaar)}</div>
     <div class="data-grid">${gridHtml}</div><div class="amount-mask"></div><div class="ov amount-value">${esc(amountWords(c.grand))}</div>
-  </div>`;
-  $('#formShell').classList.add('hidden');preview.classList.remove('hidden');$('#editAgain').onclick=()=>{preview.classList.add('hidden');$('#formShell').classList.remove('hidden');showStep(3)};$('#printNow').onclick=()=>{setTimeout(()=>window.print(),120)};scrollTo({top:0,behavior:'smooth'});
+  </div></div>`;
+  const fitBill=()=>{const sheet=preview.querySelector('.exact-sheet'),canvas=preview.querySelector('.bill-canvas');if(!sheet||!canvas)return;const scale=innerWidth<=760?Math.min(1,(innerWidth-28)/816):1;sheet.style.transform=`scale(${scale})`;canvas.style.width=`${816*scale}px`;canvas.style.height=`${1056*scale}px`};
+  $('#formShell').classList.add('hidden');preview.classList.remove('hidden');fitBill();window.onresize=fitBill;$('#editAgain').onclick=()=>{window.onresize=null;preview.classList.add('hidden');$('#formShell').classList.remove('hidden');showStep(3)};$('#printNow').onclick=()=>{setTimeout(()=>window.print(),120)};scrollTo({top:0,behavior:'smooth'});
 }
 $('#previewBill').onclick=()=>{if(validateStep(2))renderBill(data())};
 function showToast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
