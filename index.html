@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MCA Dept Exam Bill Generation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand"><span class="mark">DAVV</span><div><strong>MCA Dept Exam Bill Generation</strong><small>IIPS, DAVV · Remuneration Bill System</small></div></div>
+    <div class="top-actions"><button class="ghost" id="newBill">New Bill</button><button class="ghost" id="savedBillsBtn">Saved Bills</button></div>
+  </header>
+
+  <main>
+    <section class="form-shell no-print" id="formShell">
+      <div class="progress"><div class="step active" data-step="1"><span>1</span>Claimant details</div><i></i><div class="step" data-step="2"><span>2</span>Bill details</div><i></i><div class="step" data-step="3"><span>3</span>Review & export</div></div>
+
+      <form id="billForm">
+        <section class="panel form-step active" data-panel="1">
+          <div class="section-head"><div><p class="eyebrow">STEP 1 OF 3</p><h1>Claimant details</h1><p>Enter the payee and bank information exactly as it should appear on the bill.</p></div><span class="required-note">* Required</span></div>
+          <div class="grid two">
+            <label class="wide">Name (in capital letters) *<input name="name" required autocomplete="name" placeholder="FULL NAME"></label>
+            <label class="wide">Designation & permanent address *<textarea name="address" required rows="3" placeholder="Designation, department and full address"></textarea></label>
+            <label>Mobile number *<input name="mobile" required inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number"></label>
+            <label>PIN *<input name="pin" required inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit PIN"></label>
+            <label class="wide">Bank name & address *<textarea name="bank" required rows="2" placeholder="Bank name, branch and address"></textarea></label>
+            <label>Bank account number *<input name="account" required inputmode="numeric" placeholder="Account number"></label>
+            <label>IFSC code *<input name="ifsc" required maxlength="11" placeholder="e.g. SBIN0001234"></label>
+            <label>PAN *<input name="pan" required maxlength="10" placeholder="e.g. ABCDE1234F"></label>
+            <label>AADHAAR number *<input name="aadhaar" required inputmode="numeric" maxlength="12" pattern="[0-9]{12}" placeholder="12-digit Aadhaar number"></label>
+          </div>
+          <div class="nav"><span></span><button class="primary" type="button" data-next="2">Continue</button></div>
+        </section>
+
+        <section class="panel form-step" data-panel="2">
+          <div class="section-head"><div><p class="eyebrow">STEP 2 OF 3</p><h1>Bill details</h1><p>Select the bill type and enter examination work details.</p></div></div>
+          <fieldset class="type-picker"><legend>Choose bill type *</legend>
+            <label><input type="radio" name="billType" value="lab" required><span><b>Lab Viva</b><small>Practical / examination at centre</small></span></label>
+            <label><input type="radio" name="billType" value="cv"><span><b>CV Bill</b><small>Comprehensive viva</small></span></label>
+            <label><input type="radio" name="billType" value="ug"><span><b>UG Bill</b><small>End-semester undergraduate</small></span></label>
+            <label><input type="radio" name="billType" value="pg"><span><b>PG Bill</b><small>End-semester postgraduate</small></span></label>
+          </fieldset>
+          <div id="workArea" class="hidden">
+            <div class="grid two compact">
+              <label>Name of examination (Main/Supplementary) *<input name="examination" placeholder="e.g. MCA 1st Sem (Main)"></label>
+              <label>Subject & paper *<input name="subject" placeholder="e.g. Computer Network IC-702 B"></label>
+              <label>Number of examinees / registered *<input name="registered" type="number" min="0" value="0"></label>
+              <label>Number of absentees at centre *<input name="absent" type="number" min="0" value="0"></label>
+              <label>Students actually examined *<input name="examined" type="number" min="0" value="0"></label>
+              <label>Rate of remuneration (₹) *<input name="rate" type="number" min="0" step="0.01" value="0"></label>
+            </div>
+            <label class="check"><input name="fixedRate" type="checkbox"><span>Rate is a fixed amount (do not multiply by students)</span></label>
+            <div class="calc-card"><div><small>CALCULATED CLAIM</small><strong id="liveClaim">₹0.00</strong></div><p id="calcExplanation">0 students × ₹0.00</p></div>
+            <div id="settingWrap" class="setting-wrap hidden">
+              <label class="check"><input name="includeSetting" type="checkbox"><span>Also include question-paper setting remuneration</span></label>
+              <label id="settingRateLabel" class="hidden">Question-paper setting rate (₹)<input name="settingRate" type="number" min="0" step="0.01" value="0"></label>
+            </div>
+          </div>
+          <div class="nav"><button class="ghost" type="button" data-back="1">Back</button><button class="primary" type="button" data-next="3">Review bill</button></div>
+        </section>
+
+        <section class="panel form-step" data-panel="3">
+          <div class="section-head"><div><p class="eyebrow">STEP 3 OF 3</p><h1>Review & generate</h1><p>Check the calculation before saving or exporting the official bill.</p></div></div>
+          <div class="summary-grid">
+            <div><small>GRAND TOTAL</small><strong id="sumGrand">₹0.00</strong></div>
+            <div><small>TWF (4%)</small><strong id="sumTwf">− ₹0.00</strong></div>
+            <div><small>IT/TDS (10%)</small><strong id="sumTds">− ₹0.00</strong></div>
+            <div class="net"><small>NET PAYMENT</small><strong id="sumNet">₹0.00</strong></div>
+          </div>
+          <p class="round-note">Deductions are rounded to the nearest rupee, matching the supplied DAVV formats.</p>
+          <div class="nav"><button class="ghost" type="button" data-back="2">Back</button><div class="action-group"><button class="secondary" type="button" id="saveBill">Save bill</button><button class="primary" type="button" id="previewBill">Preview & save PDF</button></div></div>
+        </section>
+      </form>
+    </section>
+
+    <section id="billPreview" class="bill hidden"></section>
+
+    <section class="saved-drawer no-print hidden" id="savedDrawer">
+      <div class="drawer-head"><div><p class="eyebrow">BROWSER STORAGE</p><h2>Saved bills</h2></div><button class="icon-btn" id="closeDrawer" aria-label="Close">×</button></div>
+      <div id="savedList"></div>
+    </section>
+  </main>
+  <footer class="site-footer no-print">
+    <span>Developed and designed by MCA Department 2026</span>
+    <strong lang="hi">“श्री राधारमणो विजयते”</strong>
+  </footer>
+  <div class="toast no-print" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
