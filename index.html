@@ -53,8 +53,8 @@
             <div class="grid two compact">
               <label>Name of examination (Main/Supplementary) *<input name="examination" placeholder="e.g. MCA 1st Sem (Main)"></label>
               <label>Subject & paper *<input name="subject" placeholder="e.g. Computer Network IC-702 B"></label>
-              <label>Number of examinees / registered *<input name="registered" type="number" min="0" value="0"></label>
-              <label>Number of absentees at centre *<input name="absent" type="number" min="0" value="0"></label>
+              <label>Number of examinees / registered *<input name="registered" type="text" inputmode="numeric" pattern="[0-9]+" value="0" autocomplete="off"></label>
+              <label>Number of absentees at centre *<input name="absent" type="text" inputmode="numeric" pattern="[0-9]+" value="0" autocomplete="off"></label>
               <label>Students actually examined *<input name="examined" type="text" inputmode="numeric" pattern="[0-9]+" value="0" autocomplete="off"></label>
               <label>Rate of remuneration (₹) *<input name="rate" type="text" inputmode="decimal" pattern="[0-9]+([.][0-9]{1,2})?" value="0" autocomplete="off"></label>
             </div>
