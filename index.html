@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>DAVV Exam Bill Generation</title>
-  <link rel="stylesheet" href="styles.css?v=20261208-1">
+  <link rel="stylesheet" href="styles.css?v=20261208-2">
 </head>
 <body>
   <header class="topbar no-print">
@@ -23,6 +23,12 @@
         <section class="panel form-step active" data-panel="1">
           <div class="section-head"><div><p class="eyebrow">STEP 1 OF 3</p><h1>Claimant details</h1><p>Enter the payee and bank information exactly as it should appear on the bill.</p></div><span class="required-note">* Required</span></div>
           <div class="grid two">
+            <fieldset class="type-picker claimant-category wide"><legend>Claimant category *</legend>
+              <label><input type="radio" name="billType" value="lab" required><span><b>LAB</b><small>Practical / lab examination</small></span></label>
+              <label><input type="radio" name="billType" value="cv"><span><b>CV</b><small>Comprehensive viva</small></span></label>
+              <label><input type="radio" name="billType" value="ug"><span><b>UG</b><small>Undergraduate examination</small></span></label>
+              <label><input type="radio" name="billType" value="pg"><span><b>PG</b><small>Postgraduate examination</small></span></label>
+            </fieldset>
             <label class="wide">Name (in capital letters) *<input name="name" required autocomplete="name" placeholder="FULL NAME"></label>
             <label class="wide">Department / School / Centre *<input name="department" required placeholder="e.g. International Institute of Professional Studies"></label>
             <label class="wide">Designation & permanent address *<textarea name="address" required rows="3" placeholder="Designation, department and full address"></textarea></label>
@@ -43,27 +49,26 @@
         </section>
 
         <section class="panel form-step" data-panel="2">
-          <div class="section-head"><div><p class="eyebrow">STEP 2 OF 3</p><h1>Bill details</h1><p>Select the bill type and enter examination work details.</p></div></div>
-          <fieldset class="type-picker"><legend>Choose bill type *</legend>
-            <label><input type="radio" name="billType" value="lab" required><span><b>Lab Viva</b><small>Practical / examination at centre</small></span></label>
-            <label><input type="radio" name="billType" value="cv"><span><b>CV Bill</b><small>Comprehensive viva</small></span></label>
-            <label><input type="radio" name="billType" value="ug"><span><b>UG Bill</b><small>End-semester undergraduate</small></span></label>
-            <label><input type="radio" name="billType" value="pg"><span><b>PG Bill</b><small>End-semester postgraduate</small></span></label>
+          <div class="section-head"><div><p class="eyebrow">STEP 2 OF 3</p><h1>Choose document type</h1><p>Generate claimant details now, or complete all examination details for the final bill.</p></div></div>
+          <fieldset class="output-picker"><legend>What do you want to generate? *</legend>
+            <label><input type="radio" name="outputMode" value="claimant" required><span><b>Claimant Details Only</b><small>Print claimant information now. Examination and amount fields stay blank for manual completion.</small></span></label>
+            <label><input type="radio" name="outputMode" value="full"><span><b>Full Final Bill</b><small>Enter every required examination detail and generate a completed bill.</small></span></label>
           </fieldset>
+          <div id="claimantOnlyNote" class="mode-note hidden"><b>Claimant-only document:</b> no exam information is required. The applicable <span id="selectedCategoryLabel">category</span> row will be enlarged and left blank; non-applicable rows will show N/A.</div>
           <div id="workArea" class="hidden">
             <div class="grid two compact">
               <label>Name of examination (Main/Supplementary) *<input name="examination" placeholder="e.g. MCA 1st Sem (Main)"></label>
               <label>Subject & paper *<input name="subject" placeholder="e.g. Computer Network IC-702 B"></label>
-              <label>Number of examinees / registered *<input name="registered" type="text" inputmode="numeric" pattern="[0-9]+" value="0" autocomplete="off"></label>
-              <label>Number of absentees at centre *<input name="absent" type="text" inputmode="numeric" pattern="[0-9]+" value="0" autocomplete="off"></label>
-              <label>Students actually examined *<input name="examined" type="text" inputmode="numeric" pattern="[0-9]+" value="0" autocomplete="off"></label>
-              <label>Rate of remuneration (₹) *<input name="rate" type="text" inputmode="decimal" pattern="[0-9]+([.][0-9]{1,2})?" value="0" autocomplete="off"></label>
+              <label>Number of examinees / registered *<input name="registered" type="text" inputmode="numeric" pattern="[0-9]+" autocomplete="off"></label>
+              <label>Number of absentees at centre *<input name="absent" type="text" inputmode="numeric" pattern="[0-9]+" autocomplete="off"></label>
+              <label>Students actually examined *<input name="examined" type="text" inputmode="numeric" pattern="[0-9]+" autocomplete="off"></label>
+              <label>Rate of remuneration (₹) *<input name="rate" type="text" inputmode="decimal" pattern="[0-9]+([.][0-9]{1,2})?" autocomplete="off"></label>
             </div>
             <label class="check"><input name="fixedRate" type="checkbox"><span>Rate is a fixed amount (do not multiply by students)</span></label>
             <div class="calc-card"><div><small>CALCULATED CLAIM</small><strong id="liveClaim">₹0.00</strong></div><p id="calcExplanation">0 students × ₹0.00</p></div>
             <div id="settingWrap" class="setting-wrap hidden">
               <label class="check"><input name="includeSetting" type="checkbox"><span>Also include question-paper setting remuneration</span></label>
-              <label id="settingRateLabel" class="hidden">Question-paper setting rate (₹)<input name="settingRate" type="number" min="0" step="0.01" value="0"></label>
+              <label id="settingRateLabel" class="hidden">Question-paper setting rate (₹)<input name="settingRate" type="number" min="0" step="0.01"></label>
             </div>
           </div>
           <div class="nav"><button class="ghost" type="button" data-back="1">Back</button><button class="primary" type="button" data-next="3">Review bill</button></div>
@@ -71,7 +76,8 @@
 
         <section class="panel form-step" data-panel="3">
           <div class="section-head"><div><p class="eyebrow">STEP 3 OF 3</p><h1>Review & generate</h1><p>Check the calculation before saving or exporting the official bill.</p></div></div>
-          <div class="summary-grid">
+          <div id="claimantReview" class="mode-note hidden"><b>Claimant Details Only</b><br>The printed form will contain claimant information and the selected category. Exam-related and financial fields will remain blank for manual completion.</div>
+          <div class="summary-grid" id="financialSummary">
             <div><small>GRAND TOTAL</small><strong id="sumGrand">₹0.00</strong></div>
             <div><small>TWF (4%)</small><strong id="sumTwf">− ₹0.00</strong></div>
             <div><small>IT/TDS (10%)</small><strong id="sumTds">− ₹0.00</strong></div>
@@ -99,6 +105,6 @@
   </footer>
   <div class="toast no-print" id="toast"></div>
   <script src="config.js?v=20261208-1"></script>
-  <script src="app.js?v=20261208-1"></script>
+  <script src="app.js?v=20261208-2"></script>
 </body>
 </html>
