@@ -68,7 +68,7 @@
             <div class="calc-card"><div><small>CALCULATED CLAIM</small><strong id="liveClaim">₹0.00</strong></div><p id="calcExplanation">0 students × ₹0.00</p></div>
             <div id="settingWrap" class="setting-wrap hidden">
               <label class="check"><input name="includeSetting" type="checkbox"><span>Also include question-paper setting remuneration</span></label>
-              <label id="settingRateLabel" class="hidden">Question-paper setting rate (₹)<input name="settingRate" type="number" min="0" step="0.01"></label>
+              <label id="settingRateLabel" class="hidden">Question-paper setting rate (₹)<input name="settingRate" type="text" inputmode="decimal" pattern="[0-9]+([.][0-9]{1,2})?" autocomplete="off"></label>
             </div>
           </div>
           <div class="nav"><button class="ghost" type="button" data-back="1">Back</button><button class="primary" type="button" data-next="3">Review bill</button></div>
