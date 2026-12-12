@@ -12,7 +12,7 @@
       <span class="logo-wrap"><img class="brand-logo" src="assets/mca-logo.png" alt="IIPS MCA DAVV logo"></span>
       <div class="brand-copy"><span class="brand-kicker">DAVV</span><strong>Exam Bill Generation</strong><small>Official Remuneration Bill System</small></div>
     </div>
-    <div class="top-actions"><button class="ghost" id="newBill">New Bill</button><button class="ghost" id="savedBillsBtn">Saved Bills</button></div>
+    <div class="top-actions"><a class="ghost admin-link" href="admin.html">Administrator</a><button class="ghost" id="newBill">New Bill</button><button class="ghost" id="savedBillsBtn">Saved Bills</button></div>
   </header>
 
   <main>
@@ -29,6 +29,8 @@
               <label><input type="radio" name="billType" value="ug"><span><b>UG</b><small>Undergraduate examination</small></span></label>
               <label><input type="radio" name="billType" value="pg"><span><b>PG</b><small>Postgraduate examination</small></span></label>
             </fieldset>
+            <label>Code number (optional)<input name="codeNo" placeholder="Enter code number"></label>
+            <label>Year (optional)<input name="year" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="e.g. 2026"></label>
             <label class="wide">Name (in capital letters) *<input name="name" required autocomplete="name" placeholder="FULL NAME"></label>
             <label class="wide">Department / School / Centre *<input name="department" required placeholder="e.g. International Institute of Professional Studies"></label>
             <label class="wide">Designation & permanent address *<textarea name="address" required rows="3" placeholder="Designation, department and full address"></textarea></label>
