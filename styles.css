@@ -38,3 +38,56 @@ body{background:radial-gradient(circle at 10% 0,rgba(223,108,34,.10),transparent
 
 /* Match the supplied bill's vertical distribution without changing content. */
 .structured-sheet .official-head{min-height:21mm}.structured-sheet .person td{height:5mm}.structured-sheet .addressee{margin-top:1.8mm;line-height:1.18}.structured-sheet .formal.intro{margin:1.2mm 0}.structured-sheet .work th{height:15mm}.structured-sheet .work td{height:5.1mm}.structured-sheet .work tr.active-row td{height:10.5mm}.structured-sheet .work .total-row td{height:5.1mm}.structured-sheet .amount-words{margin:2.4mm 0 1mm}.structured-sheet .payment-sign{margin-top:7mm}.structured-sheet .verify-text{margin-top:2mm}.structured-sheet .verify-sign{margin:4mm 0 1mm}.structured-sheet .office-title{margin-bottom:1mm}.structured-sheet .office-sign{margin-top:10mm}
+
+/* Phone-first claimant details form. */
+@media(max-width:760px){
+  body{background:linear-gradient(180deg,#fff8f2 0,#f4f6f8 230px)}
+  .topbar{position:relative;height:auto;min-height:72px;align-items:center;gap:8px;padding:10px 12px}
+  .brand{min-width:0;flex:1}
+  .brand-copy strong{display:block;max-width:150px;font-size:13px;line-height:1.2}
+  .top-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px;flex:0 0 auto}
+  .top-actions .admin-link{grid-column:1/-1}
+  .top-actions .ghost{min-height:34px;padding:7px 8px;font-size:10px;white-space:nowrap}
+  main{width:100%;margin:16px auto;padding:0 10px}
+  .progress{width:100%;margin:0 auto 16px;justify-content:space-between;font-size:0}
+  .progress .step{flex:0 0 auto}
+  .progress .step span{width:34px;height:34px;font-size:13px}
+  .progress i{min-width:20px;margin:0 7px}
+  .panel{padding:22px 15px 18px;border-radius:15px;box-shadow:0 9px 28px rgba(28,39,49,.09)}
+  .section-head{gap:8px;margin-bottom:20px;padding-bottom:17px}
+  .section-head h1{font-size:25px;line-height:1.15}
+  .section-head p:not(.eyebrow){font-size:13px;line-height:1.45}
+  .required-note{font-size:12px}
+  .grid{gap:15px}
+  .grid.two{grid-template-columns:minmax(0,1fr)}
+  label{gap:6px;font-size:13px;line-height:1.35}
+  input,textarea,select{min-height:48px;padding:12px;font-size:16px;border-radius:10px}
+  textarea{min-height:88px}
+  .type-picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .type-picker legend{font-size:14px;margin-bottom:10px}
+  .type-picker span{min-height:86px;padding:12px 10px;border-radius:11px}
+  .type-picker input:checked+span{padding:11px 9px}
+  .type-picker small{font-size:11px}
+  .profile-memory{margin-top:17px;padding:13px}
+  .profile-memory .check{align-items:flex-start}
+  .profile-memory .check input{flex:0 0 20px;width:20px;height:20px;margin-top:1px}
+  .profile-memory .check b{font-size:13px;line-height:1.35}
+  .profile-memory .check small{font-size:11px;line-height:1.4}
+  .nav{margin-top:22px;padding-top:17px}
+  .nav>span:empty{display:none}
+  .nav>button:only-of-type{width:100%}
+  .nav button{min-height:48px;font-size:14px}
+  .saved-drawer{width:100%;padding:20px 14px}
+  .saved-item{padding:14px}
+  .saved-item div{display:grid;grid-template-columns:1fr 1fr}
+  .saved-item button{min-height:42px}
+  .toast{width:calc(100% - 28px);bottom:14px;text-align:center}
+}
+@media(max-width:390px){
+  .logo-wrap{width:42px;height:42px;flex-basis:42px}
+  .brand-kicker{display:none}
+  .brand-copy strong{max-width:118px;font-size:12px}
+  .top-actions .ghost{padding:6px;font-size:9.5px}
+  .panel{padding-left:13px;padding-right:13px}
+  .type-picker span{min-height:82px;padding-left:8px;padding-right:8px}
+}
