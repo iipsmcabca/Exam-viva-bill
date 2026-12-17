@@ -59,10 +59,21 @@
               /><span>Show password</span></label
             >
           </div>
-          <button class="primary" type="submit">Log in</button>
+          <button class="primary login-submit" id="adminLoginBtn" type="submit">
+            <span class="login-panda" aria-hidden="true">🐼</span>
+            <span class="login-button-text">Log in</span>
+          </button>
         </form>
         <p class="admin-error hidden" id="loginError"></p>
       </section>
+      <style>
+        .login-submit{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px}
+        .login-submit:disabled{cursor:wait;opacity:.82}
+        .login-panda{display:none;font-size:1.3rem;line-height:1;transform-origin:50% 100%}
+        .login-submit.is-processing .login-panda{display:inline-block;animation:panda-dance .48s ease-in-out infinite alternate}
+        @keyframes panda-dance{0%{transform:translateY(1px) rotate(-12deg) scale(.94)}100%{transform:translateY(-3px) rotate(12deg) scale(1.06)}}
+        @media (prefers-reduced-motion:reduce){.login-submit.is-processing .login-panda{animation:panda-bob .8s ease-in-out infinite alternate}@keyframes panda-bob{to{transform:translateY(-2px)}}}
+      </style>
       <section class="admin-dashboard hidden" id="dashboard">
         <div class="admin-heading">
           <div>
@@ -140,6 +151,6 @@
     </main>
     <div class="toast" id="toast"></div>
     <script src="config.js?v=20261215-1"></script>
-    <script src="admin.js?v=20261218-1"></script>
+    <script src="admin.js?v=20261218-2"></script>
   </body>
 </html>
