@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Administrator · DAVV Exam Bills</title>
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="admin.css?v=20261218-1" />
+    <link rel="stylesheet" href="admin.css?v=20261218-2" />
   </head>
   <body class="admin-page">
     <header class="topbar">
@@ -94,7 +94,7 @@
           <input
             id="recordSearch"
             type="search"
-            placeholder="Search name, mobile, subject, bill ID or action"
+            placeholder="Search claimant name"
           /><select id="actionFilter">
             <option value="">All actions</option>
             <option value="SAVE">Saved</option>
@@ -108,7 +108,7 @@
               <tr>
                 <th id="historyHeader">Date & action</th>
                 <th>Claimant</th>
-                <th>Contact</th>
+                <th id="contactHeader">Contact</th>
                 <th id="billDetailsHeader">Bill details</th>
                 <th id="amountHeader">Amount</th>
                 <th></th>
@@ -151,6 +151,6 @@
     </main>
     <div class="toast" id="toast"></div>
     <script src="config.js?v=20261215-1"></script>
-    <script src="admin.js?v=20261218-4"></script>
+    <script src="admin.js?v=20261218-5"></script>
   </body>
 </html>
