@@ -40,7 +40,7 @@
             <label>Bank account number *<input name="account" required inputmode="numeric" placeholder="Account number"></label>
             <label>IFSC code *<input name="ifsc" required maxlength="11" placeholder="e.g. SBIN0001234"></label>
             <label>PAN *<input name="pan" required maxlength="10" placeholder="e.g. ABCDE1234F"></label>
-            <label>AADHAAR number *<input name="aadhaar" required inputmode="numeric" maxlength="12" pattern="[0-9]{12}" placeholder="12-digit Aadhaar number"></label>
+            <label>AADHAAR number *<input name="aadhaar" required inputmode="numeric" pattern="[0-9]{4,12}" title="Enter 4 to 12 digits. For a masked Aadhaar, enter the last 4 digits." placeholder="Full 12 digits, or last 4 if masked"></label>
           </div>
           <div class="profile-memory">
             <label class="check"><input id="rememberClaimant" type="checkbox"><span><b>Remember claimant details on this device</b><small>Automatically fill these details when creating the next bill.</small></span></label>
@@ -73,6 +73,7 @@
               <label id="settingRateLabel" class="hidden">Question-paper setting rate (₹)<input name="settingRate" type="text" inputmode="decimal" pattern="[0-9]+([.][0-9]{1,2})?" autocomplete="off"></label>
             </div>
           </div>
+          <div class="grid two compact"><label class="wide">Verified by - name (optional)<input name="verifiedBy" maxlength="60" autocomplete="off" placeholder="Leave blank to fill by hand"></label></div>
           <div class="nav"><button class="ghost" type="button" data-back="1">Back</button><button class="primary" type="button" data-next="3">Review bill</button></div>
         </section>
 
@@ -107,6 +108,6 @@
   </footer>
   <div class="toast no-print" id="toast"></div>
   <script src="config.js?v=20261208-1"></script>
-  <script src="app.js?v=20261218-3"></script>
+  <script src="app.js?v=20261223-1"></script>
 </body>
 </html>
